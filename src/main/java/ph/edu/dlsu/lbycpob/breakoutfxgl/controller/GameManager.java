@@ -188,41 +188,104 @@ public class GameManager {
 //    }
 
     //Star
+//    private void buildLevel() {
+//        double brickWidth = 50;
+//        double brickHeight = 24;
+//        double gap = 4;
+//
+//        // X represents a brick to be placed.
+//        // . represents an empty space in the star pattern.
+//        String[] pattern = {
+//                ".......X.......",
+//                ".......X.......",
+//                "......XXX......",
+//                "X.....XXX.....X",
+//                "XX...XXXXX...XX",
+//                ".XXXXXXXXXXXXX.",
+//                "..XXXXXXXXXXX..",
+//                "...XXXXXXXXX...",
+//                "....XXXXXXX....",
+//                "...XXXXXXXXX...",
+//                "..XXX.XXX.XXX..",
+//                ".XX.........XX.",
+//                "XX...........XX",
+//                "...............",
+//                "..............."
+//        };
+//
+//        // Center the entire pattern horizontally on the playfield.
+//        double totalWidth = pattern[0].length() * (brickWidth + gap) - gap;
+//        double startX = (fieldWidth - totalWidth) / 2.0;
+//        double startY = 70;
+//
+//        // Traverse each row and column of the pattern.
+//        for (int row = 0; row < pattern.length; row++) {
+//            for (int col = 0; col < pattern[row].length(); col++) {
+//
+//                // Skip positions marked as empty.
+//                if (pattern[row].charAt(col) == '.') {
+//                    continue;
+//                }
+//
+//                double x = startX + col * (brickWidth + gap);
+//                double y = startY + row * (brickHeight + gap);
+//
+//                BrickType type;
+//
+//                // Top section uses unbreakable bricks.
+//                if (row == 0 || row == 1) {
+//                    type = BrickType.UNBREAKABLE;
+//                }
+//                // Upper-middle section uses strong bricks.
+//                else if (row <= 3) {
+//                    type = BrickType.STRONG;
+//                }
+//                // Remaining bricks are normal.
+//                else {
+//                    type = BrickType.NORMAL;
+//                }
+//
+//                bricks.add(new Brick(x, y, brickWidth, brickHeight, type));
+//            }
+//        }
+//    }
+
+    // Music Note
     private void buildLevel() {
         double brickWidth = 50;
         double brickHeight = 24;
         double gap = 4;
 
-        // X represents a brick to be placed.
-        // . represents an empty space in the star pattern.
+        // X represents a brick.
+        // . represents an empty space that forms the music note shape.
         String[] pattern = {
-                ".......X.......",
-                ".......X.......",
-                "......XXX......",
-                "X.....XXX.....X",
-                "XX...XXXXX...XX",
-                ".XXXXXXXXXXXXX.",
-                "..XXXXXXXXXXX..",
-                "...XXXXXXXXX...",
-                "....XXXXXXX....",
-                "...XXXXXXXXX...",
-                "..XXX.XXX.XXX..",
-                ".XX.........XX.",
-                "XX...........XX",
-                "...............",
-                "..............."
+                "......XXXX......",
+                "......XXXX......",
+                "......XXXX......",
+                "......XXXX......",
+                "......XXXXXX....",
+                "......XXXXXXXX..",
+                "......XXX....XX.",
+                "......XXX....XX.",
+                "......XXX....XX.",
+                "....XXXX.....XX.",
+                "...XXXXXX....XXX",
+                "..XXXXXXX...XXXX",
+                ".XXXXXXXX...X...",
+                ".XXXXXXX........",
+                "..XXX..........."
         };
 
-        // Center the entire pattern horizontally on the playfield.
+        // Center the music note horizontally on the playfield.
         double totalWidth = pattern[0].length() * (brickWidth + gap) - gap;
         double startX = (fieldWidth - totalWidth) / 2.0;
         double startY = 70;
 
-        // Traverse each row and column of the pattern.
+        // Traverse every position in the pattern.
         for (int row = 0; row < pattern.length; row++) {
             for (int col = 0; col < pattern[row].length(); col++) {
 
-                // Skip positions marked as empty.
+                // Skip empty spaces.
                 if (pattern[row].charAt(col) == '.') {
                     continue;
                 }
@@ -232,15 +295,15 @@ public class GameManager {
 
                 BrickType type;
 
-                // Top section uses unbreakable bricks.
-                if (row == 0 || row == 1) {
+                // The top of the note is unbreakable.
+                if (row <= 2) {
                     type = BrickType.UNBREAKABLE;
                 }
-                // Upper-middle section uses strong bricks.
-                else if (row <= 3) {
+                // The middle section is stronger than normal.
+                else if (row <= 6) {
                     type = BrickType.STRONG;
                 }
-                // Remaining bricks are normal.
+                // The lower section uses normal bricks.
                 else {
                     type = BrickType.NORMAL;
                 }
@@ -249,6 +312,7 @@ public class GameManager {
             }
         }
     }
+
 
 
     /**
