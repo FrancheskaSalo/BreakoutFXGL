@@ -132,36 +132,99 @@ public class GameManager {
 //    }
 
     //cat
+//    private void buildLevel() {
+//        double brickWidth = 50;
+//        double brickHeight = 24;
+//        double gap = 4;
+//
+//        // X = Brick
+//        // . = Empty space
+//        String[] pattern = {
+//                "..XX......XX..",
+//                ".XXXX....XXXX.",
+//                "XXXXXXXXXXXXXX",
+//                "XXXXXXXXXXXXXX",
+//                "XXXX.XX.XXXXXX",
+//                "XXX......XXXXX",
+//                ".XXXXXXXXXXXX.",
+//                "..XXXXXXXXXX..",
+//                "...XXXXXXXX...",
+//                "....XXXXXX....",
+//                ".....XXXX....."
+//        };
+//
+//        double totalWidth = pattern[0].length() * (brickWidth + gap) - gap;
+//        double startX = (fieldWidth - totalWidth) / 2.0;
+//        double startY = 70;
+//
+//        for (int row = 0; row < pattern.length; row++) {
+//            for (int col = 0; col < pattern[row].length(); col++) {
+//
+//                if (pattern[row].charAt(col) == '.') {
+//                    continue;   // Leave this spot empty
+//                }
+//
+//                double x = startX + col * (brickWidth + gap);
+//                double y = startY + row * (brickHeight + gap);
+//
+//                BrickType type;
+//
+//                // Make ears unbreakable
+//                if (row == 0 || row == 1) {
+//                    type = BrickType.UNBREAKABLE;
+//                }
+//                // Face outline is strong
+//                else if (row <= 3) {
+//                    type = BrickType.STRONG;
+//                }
+//                // Everything else is normal
+//                else {
+//                    type = BrickType.NORMAL;
+//                }
+//
+//                bricks.add(new Brick(x, y, brickWidth, brickHeight, type));
+//            }
+//        }
+//    }
+
+    //Star
     private void buildLevel() {
         double brickWidth = 50;
         double brickHeight = 24;
         double gap = 4;
 
-        // X = Brick
-        // . = Empty space
+        // X represents a brick to be placed.
+        // . represents an empty space in the star pattern.
         String[] pattern = {
-                "..XX......XX..",
-                ".XXXX....XXXX.",
-                "XXXXXXXXXXXXXX",
-                "XXXXXXXXXXXXXX",
-                "XXXX.XX.XXXXXX",
-                "XXX......XXXXX",
-                ".XXXXXXXXXXXX.",
-                "..XXXXXXXXXX..",
-                "...XXXXXXXX...",
-                "....XXXXXX....",
-                ".....XXXX....."
+                ".......X.......",
+                ".......X.......",
+                "......XXX......",
+                "X.....XXX.....X",
+                "XX...XXXXX...XX",
+                ".XXXXXXXXXXXXX.",
+                "..XXXXXXXXXXX..",
+                "...XXXXXXXXX...",
+                "....XXXXXXX....",
+                "...XXXXXXXXX...",
+                "..XXX.XXX.XXX..",
+                ".XX.........XX.",
+                "XX...........XX",
+                "...............",
+                "..............."
         };
 
+        // Center the entire pattern horizontally on the playfield.
         double totalWidth = pattern[0].length() * (brickWidth + gap) - gap;
         double startX = (fieldWidth - totalWidth) / 2.0;
         double startY = 70;
 
+        // Traverse each row and column of the pattern.
         for (int row = 0; row < pattern.length; row++) {
             for (int col = 0; col < pattern[row].length(); col++) {
 
+                // Skip positions marked as empty.
                 if (pattern[row].charAt(col) == '.') {
-                    continue;   // Leave this spot empty
+                    continue;
                 }
 
                 double x = startX + col * (brickWidth + gap);
@@ -169,15 +232,15 @@ public class GameManager {
 
                 BrickType type;
 
-                // Make ears unbreakable
+                // Top section uses unbreakable bricks.
                 if (row == 0 || row == 1) {
                     type = BrickType.UNBREAKABLE;
                 }
-                // Face outline is strong
+                // Upper-middle section uses strong bricks.
                 else if (row <= 3) {
                     type = BrickType.STRONG;
                 }
-                // Everything else is normal
+                // Remaining bricks are normal.
                 else {
                     type = BrickType.NORMAL;
                 }
@@ -186,6 +249,7 @@ public class GameManager {
             }
         }
     }
+
 
     /**
      * The main per-frame update. BreakoutApp calls this once per
